@@ -62,6 +62,14 @@ Settings → Secrets and variables → Actions → **New repository secret**:
 | `PORTWRIGHT_PATH` | no | Web root (default `/var/www/portwright`, the nginx docroot) |
 | `PORTWRIGHT_KNOWN_HOSTS` | recommended | Pinned `known_hosts`; else `ssh-keyscan` (TOFU) |
 
+## Search indexing
+
+`public/robots.txt` and `public/sitemap.xml` ship with the site, and every page
+has a `<link rel="canonical">` to its https apex address with no trailing slash.
+The matching server-side redirects (www and trailing-slash to apex, old
+`/local81` to `/software/local81`) are in `ops/nginx-portwright-seo.conf` and are
+applied by hand on the droplet, not by this pipeline.
+
 ## Local checks
 
 ```bash
