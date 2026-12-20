@@ -13,6 +13,32 @@ lowercased for htmlhint. Each route ships as `route/index.html`; nginx's
 static site lives in git history and in `/root/portwright-backup-*.tar.gz` on
 the droplet.
 
+## Hand-written additions (2026-12)
+
+Two things in `public/` are not part of the Grok build. Both are plain HTML on
+purpose, so they need no source project and no change to the JavaScript bundle.
+
+- **Announcement strip.** Every page starts its `<body>` with one
+  `<aside data-site-alert="...">` holding a single link. It sits outside the
+  React root, before the `<!--$-->` marker. React 19 skips elements it does
+  not own in `<body>` when it hydrates, so the strip survives hydration and
+  client-side navigation; this was checked in a real browser on all pages (no
+  console errors). It uses only classes already in the site stylesheet. To
+  change the message, edit the same `<aside>` in every `index.html`. To remove
+  it, delete it from every `index.html`. A re-export from Grok App Builder will
+  not contain it: add it back after mirroring.
+- **`software/shiftmule-yard/`** (ShiftMule Yard, Oracle Linux, the Solaris and
+  AIX plan). A static page that links the site stylesheet and repeats the
+  shell's header and footer by hand. It does **not** load the app bundle: the
+  router has no such slug and would replace the page with its not-found view.
+  Link to it with a plain `<a href>`, never a router link. If the header or
+  footer changes in a new build, copy the change into this page. Its terminal
+  panels are real output from the ShiftMule `lab/yard6` run of 2026-12-20.
+
+The product pages under `software/local81` still carry the tool's earlier name.
+Renaming them touches the bundle's data, three chunks, five pages, the sitemap
+and a redirect, and is a separate change.
+
 ## Layout
 
 ```
