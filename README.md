@@ -35,9 +35,29 @@ purpose, so they need no source project and no change to the JavaScript bundle.
   footer changes in a new build, copy the change into this page. Its terminal
   panels are real output from the ShiftMule `lab/yard6` run of 2026-12-20.
 
-The product pages under `software/local81` still carry the tool's earlier name.
-Renaming them touches the bundle's data, three chunks, five pages, the sitemap
-and a redirect, and is a separate change.
+## Renamed: Local-81 is ShiftMule (2026-12-20)
+
+The tool's page moved from `/software/local81` to `/software/shiftmule`. There
+is still no source project, so the rename was made in the built output:
+
+- The same text replacements were applied to the prerendered HTML **and** to
+  the JavaScript (the product data in the main bundle, the software index
+  chunk, the product-page chunk, and one line each in the capabilities and
+  consulting chunks). Server HTML and client render must say the same thing or
+  React logs a hydration error and re-renders.
+- **Every JS chunk was given a new file name.** nginx serves `.js` with a
+  seven-day cache, and chunks import each other by name, so an in-place edit
+  would have left returning visitors running old code against new pages. If
+  you ever edit a chunk by hand again, rename all of them and update the
+  references in every `index.html` and in the chunks themselves.
+- `software/local81/index.html` is now a small stub that forwards to the new
+  page, so the old address works even without the server redirect. The real
+  301s are in `ops/nginx-portwright-seo.conf`.
+- The old emblem (`software/local81-emblem.png`) is gone from the repo. The
+  deploy does not delete files, so anything removed here has to be removed on
+  the droplet by hand.
+- The old name appears once, on purpose: the ShiftMule page says it was called
+  Local-81 until December 2026 and that the old command still works.
 
 ## Layout
 
@@ -93,7 +113,7 @@ Settings → Secrets and variables → Actions → **New repository secret**:
 `public/robots.txt` and `public/sitemap.xml` ship with the site, and every page
 has a `<link rel="canonical">` to its https apex address with no trailing slash.
 The matching server-side redirects (www and trailing-slash to apex, old
-`/local81` to `/software/local81`) are in `ops/nginx-portwright-seo.conf` and are
+`/local81` and `/software/local81` to `/software/shiftmule`) are in `ops/nginx-portwright-seo.conf` and are
 applied by hand on the droplet, not by this pipeline.
 
 ## Local checks
