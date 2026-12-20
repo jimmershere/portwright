@@ -56,8 +56,18 @@ is still no source project, so the rename was made in the built output:
 - The old emblem (`software/local81-emblem.png`) is gone from the repo. The
   deploy does not delete files, so anything removed here has to be removed on
   the droplet by hand.
-- The old name appears once, on purpose: the ShiftMule page says it was called
-  Local-81 until December 2026 and that the old command still works.
+- The old name appears nowhere in `public/`. It survives only as the path of
+  the forwarding stub and in the redirect notes.
+
+## Triage on the software page (2026-12-20)
+
+`/software` has a Triage section directly under ShiftMule. It was added by
+hand, to both the prerendered `software/index.html` and the software chunk, as
+the same markup twice: once as HTML and once as `jsx()` calls. Every chunk was
+renamed again for the cache. Its figures come from the Proof page and its
+one-page summary (`proof/load-test-3.pdf`, the soak of 2026-06-30) and from the
+public repository `jimmershere/triage`; the dates and the description of the
+work are Jimmer's. If the numbers on the Proof page change, change them here.
 
 ## Layout
 
