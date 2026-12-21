@@ -58,6 +58,13 @@ is still no source project, so the rename was made in the built output:
   the droplet by hand.
 - The old name appears nowhere in `public/`. It survives only as the path of
   the forwarding stub and in the redirect notes.
+- One more place had to follow the rename, fixed later the same day: the
+  router state embedded in `software/shiftmule/index.html` carries the route's
+  match id, whose parts are separated by NUL bytes, so a plain text search for
+  the old path misses it. With the old slug left there, the client did not
+  recognise the server-rendered page whenever its script chunk arrived late,
+  logged React error 418 and rebuilt the page. After any slug rename, check
+  that id too.
 
 ## Triage on the software page (2026-12-20)
 
