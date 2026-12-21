@@ -1,0 +1,583 @@
+/*
+ * Portwright — helm theme layer: Carolina blue, starfish colours, brass fittings.
+ *
+ * Hand-written (2026-12). NOT part of the Grok App Builder export.
+ * It restyles the site without touching its markup: the export's stylesheet
+ * (styles-*.css) is Tailwind in cascade layers, and everything here is
+ * unlayered, so these rules win regardless of selector weight.
+ *
+ *   1. Tokens      the seven colours and the display face the export reads,
+ *                  in two sets: day (blue and sand) and night (navy rails)
+ *   2. Ground      page background, the two helms, header chain, footer
+ *   3. Type        slab headings, jewelled eyebrows, stamped numerals
+ *   4. Fittings    buttons, the announcement strip, the portrait frame
+ *   5. Plates      cards, chips, form fields, tables, terminal panels
+ *
+ * The drawings (helm, gems, chain, gauge, starfish) are inline SVG data URIs.
+ *
+ * Browsers cache CSS for a week: after any edit to a deployed copy, bump the
+ * -vN in this file's name and in every reference to it (each index.html and
+ * the main JS chunk).
+ */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* Day set: Carolina blue ground, navy type, sand plates. */
+  --color-ink: #7bafd4;         /* Carolina blue */
+  --color-panel: #f6eedc;       /* sand */
+  --color-line: #8b6a2b;        /* bronze hairline */
+  --color-steel: #223a5c;       /* second-rank type */
+  --color-paper: #10233f;       /* navy type */
+  --color-amber: #f26a1b;       /* starfish orange */
+  --color-amber-ink: #10233f;
+  --font-display: "Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+
+  --pw-navy: #13294b;
+  --pw-navy-deep: #0d1d36;
+  --pw-blue-hi: #a9cfea;
+  --pw-blue-lo: #4b9cd3;
+  --pw-orange-hi: #ffa45e;
+  --pw-orange: #f26a1b;
+  --pw-orange-lo: #c24a0a;
+  --pw-rust: #8f2f06;           /* orange dark enough to read on the blue */
+  --pw-green-hi: #8fdcc0;
+  --pw-green: #1e9e79;
+  --pw-green-lo: #0b4f3c;
+  --pw-pink-hi: #ff9cc3;
+  --pw-pink: #f0508f;
+  --pw-pink-lo: #9c1650;
+  --pw-brass-hi: #f7e3a3;
+  --pw-brass: #d8a84e;
+  --pw-brass-mid: #b98a36;
+  --pw-brass-lo: #94692a;
+  --pw-brass-deep: #5a3e16;
+  --pw-copper: #cf7f52;
+
+  --pw-eyebrow: var(--color-paper);
+  --pw-numeral: var(--pw-rust);
+  --pw-plate-shadow: rgba(16, 35, 63, 0.5);
+
+  --pw-helm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0' stop-color='%23b9834a'/%3E%3Cstop offset='.5' stop-color='%238a5a2b'/%3E%3Cstop offset='1' stop-color='%2355340f'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f3d88c'/%3E%3Cstop offset='.5' stop-color='%23d8a84e'/%3E%3Cstop offset='1' stop-color='%2394692a'/%3E%3C/linearGradient%3E%3CradialGradient id='r' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='.80' stop-color='%2355340f'/%3E%3Cstop offset='.88' stop-color='%23b9834a'/%3E%3Cstop offset='.95' stop-color='%238a5a2b'/%3E%3Cstop offset='1' stop-color='%2355340f'/%3E%3C/radialGradient%3E%3CradialGradient id='c' cx='.4' cy='.35' r='.75'%3E%3Cstop offset='0' stop-color='%23f0b08a'/%3E%3Cstop offset='.55' stop-color='%23cf7f52'/%3E%3Cstop offset='1' stop-color='%237d3f1f'/%3E%3C/radialGradient%3E%3CradialGradient id='g' cx='.36' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23ffd3e4'/%3E%3Cstop offset='.45' stop-color='%23f0508f'/%3E%3Cstop offset='1' stop-color='%238e1247'/%3E%3C/radialGradient%3E%3Cg id='s'%3E%3Cpath d='M100 95.5 L132 96.6 L132 103.4 L100 104.5Z' fill='url(%23w)' stroke='%2355340f' stroke-width='.7'/%3E%3Cpath d='M126 96.2 L150 97 L150 103 L126 103.8Z' fill='url(%23w)' stroke='%2355340f' stroke-width='.7'/%3E%3Crect x='161.2' y='95.2' width='3.2' height='9.6' rx='1' fill='url(%23b)' stroke='%235a3e16' stroke-width='.6'/%3E%3Cpath d='M164.4 97.4 C169 96.4 171 94.6 176 94.6 C182 94.6 184 96.6 187.5 97.6 L187.5 102.4 C184 103.4 182 105.4 176 105.4 C171 105.4 169 103.6 164.4 102.6Z' fill='url(%23w)' stroke='%2355340f' stroke-width='.7'/%3E%3Cellipse cx='191.4' cy='100' rx='4.6' ry='4.9' fill='url(%23b)' stroke='%235a3e16' stroke-width='.7'/%3E%3Ccircle cx='190.4' cy='98.6' r='1.1' fill='%23fff6d6' opacity='.8'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' transform='rotate(0 100 100)'/%3E%3Cuse href='%23s' transform='rotate(45 100 100)'/%3E%3Cuse href='%23s' transform='rotate(90 100 100)'/%3E%3Cuse href='%23s' transform='rotate(135 100 100)'/%3E%3Cuse href='%23s' transform='rotate(180 100 100)'/%3E%3Cuse href='%23s' transform='rotate(225 100 100)'/%3E%3Cuse href='%23s' transform='rotate(270 100 100)'/%3E%3Cuse href='%23s' transform='rotate(315 100 100)'/%3E%3Ccircle cx='100' cy='100' r='56' fill='none' stroke='%238a5a2b' stroke-width='13'/%3E%3Ccircle cx='100' cy='100' r='56' fill='none' stroke='%23b9834a' stroke-width='4.4' opacity='.55'/%3E%3Ccircle cx='100' cy='100' r='62.5' fill='none' stroke='url(%23b)' stroke-width='2.2'/%3E%3Ccircle cx='100' cy='100' r='49.5' fill='none' stroke='url(%23b)' stroke-width='2.2'/%3E%3Ccircle cx='100' cy='100' r='63.6' fill='none' stroke='%235a3e16' stroke-width='.6'/%3E%3Ccircle cx='100' cy='100' r='48.4' fill='none' stroke='%235a3e16' stroke-width='.6'/%3E%3Ccircle cx='151.74' cy='78.57' r='1.9' fill='url(%23b)' stroke='%235a3e16' stroke-width='.5'/%3E%3Ccircle cx='151.74' cy='121.43' r='1.9' fill='url(%23b)' stroke='%235a3e16' stroke-width='.5'/%3E%3Ccircle cx='121.43' cy='151.74' r='1.9' fill='url(%23b)' stroke='%235a3e16' stroke-width='.5'/%3E%3Ccircle cx='78.57' cy='151.74' r='1.9' fill='url(%23b)' stroke='%235a3e16' stroke-width='.5'/%3E%3Ccircle cx='48.26' cy='121.43' r='1.9' fill='url(%23b)' stroke='%235a3e16' stroke-width='.5'/%3E%3Ccircle cx='48.26' cy='78.57' r='1.9' fill='url(%23b)' stroke='%235a3e16' stroke-width='.5'/%3E%3Ccircle cx='78.57' cy='48.26' r='1.9' fill='url(%23b)' stroke='%235a3e16' stroke-width='.5'/%3E%3Ccircle cx='121.43' cy='48.26' r='1.9' fill='url(%23b)' stroke='%235a3e16' stroke-width='.5'/%3E%3Ccircle cx='100' cy='100' r='27' fill='url(%23b)' stroke='%235a3e16' stroke-width='1'/%3E%3Ccircle cx='100' cy='100' r='23.8' fill='none' stroke='%235a3e16' stroke-width='.6' opacity='.7'/%3E%3Ccircle cx='123.37' cy='109.68' r='.9' fill='%235a3e16'/%3E%3Ccircle cx='109.68' cy='123.37' r='.9' fill='%235a3e16'/%3E%3Ccircle cx='90.32' cy='123.37' r='.9' fill='%235a3e16'/%3E%3Ccircle cx='76.63' cy='109.68' r='.9' fill='%235a3e16'/%3E%3Ccircle cx='76.63' cy='90.32' r='.9' fill='%235a3e16'/%3E%3Ccircle cx='90.32' cy='76.63' r='.9' fill='%235a3e16'/%3E%3Ccircle cx='109.68' cy='76.63' r='.9' fill='%235a3e16'/%3E%3Ccircle cx='123.37' cy='90.32' r='.9' fill='%235a3e16'/%3E%3Cpath fill-rule='evenodd' d='M116.30 97.42 L120.92 98.13 L120.92 101.87 L116.30 102.58 L115.40 105.91 L119.05 108.84 L117.18 112.08 L112.82 110.38 L110.38 112.82 L112.08 117.18 L108.84 119.05 L105.91 115.40 L102.58 116.30 L101.87 120.92 L98.13 120.92 L97.42 116.30 L94.09 115.40 L91.16 119.05 L87.92 117.18 L89.62 112.82 L87.18 110.38 L82.82 112.08 L80.95 108.84 L84.60 105.91 L83.70 102.58 L79.08 101.87 L79.08 98.13 L83.70 97.42 L84.60 94.09 L80.95 91.16 L82.82 87.92 L87.18 89.62 L89.62 87.18 L87.92 82.82 L91.16 80.95 L94.09 84.60 L97.42 83.70 L98.13 79.08 L101.87 79.08 L102.58 83.70 L105.91 84.60 L108.84 80.95 L112.08 82.82 L110.38 87.18 L112.82 89.62 L117.18 87.92 L119.05 91.16 L115.40 94.09ZM91.80 100.00a8.2 8.2 0 1 0 16.4 0a8.2 8.2 0 1 0 -16.4 0Z' fill='url(%23c)' stroke='%237d3f1f' stroke-width='0.7'/%3E%3Ccircle cx='100' cy='100' r='7.2' fill='url(%23g)' stroke='%235a3e16' stroke-width='0.9'/%3E%3Cellipse cx='97.6' cy='97.2' rx='2.2' ry='1.4' fill='%23fff' opacity='.75'/%3E%3C/svg%3E");
+  --pw-helm-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0' stop-color='%23b9834a'/%3E%3Cstop offset='.5' stop-color='%238a5a2b'/%3E%3Cstop offset='1' stop-color='%2355340f'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f3d88c'/%3E%3Cstop offset='.5' stop-color='%23d8a84e'/%3E%3Cstop offset='1' stop-color='%2394692a'/%3E%3C/linearGradient%3E%3CradialGradient id='r' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='.80' stop-color='%2355340f'/%3E%3Cstop offset='.88' stop-color='%23b9834a'/%3E%3Cstop offset='.95' stop-color='%238a5a2b'/%3E%3Cstop offset='1' stop-color='%2355340f'/%3E%3C/radialGradient%3E%3CradialGradient id='c' cx='.4' cy='.35' r='.75'%3E%3Cstop offset='0' stop-color='%23f0b08a'/%3E%3Cstop offset='.55' stop-color='%23cf7f52'/%3E%3Cstop offset='1' stop-color='%237d3f1f'/%3E%3C/radialGradient%3E%3CradialGradient id='g' cx='.36' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23ffd3e4'/%3E%3Cstop offset='.45' stop-color='%23f0508f'/%3E%3Cstop offset='1' stop-color='%238e1247'/%3E%3C/radialGradient%3E%3Cg id='s'%3E%3Cpath d='M100 92 L196 95.5 Q200 100 196 104.5 L100 108Z' fill='url(%23w)' stroke='%2355340f' stroke-width='2'/%3E%3Ccircle cx='190' cy='100' r='7' fill='url(%23b)' stroke='%235a3e16' stroke-width='2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' transform='rotate(0 100 100)'/%3E%3Cuse href='%23s' transform='rotate(45 100 100)'/%3E%3Cuse href='%23s' transform='rotate(90 100 100)'/%3E%3Cuse href='%23s' transform='rotate(135 100 100)'/%3E%3Cuse href='%23s' transform='rotate(180 100 100)'/%3E%3Cuse href='%23s' transform='rotate(225 100 100)'/%3E%3Cuse href='%23s' transform='rotate(270 100 100)'/%3E%3Cuse href='%23s' transform='rotate(315 100 100)'/%3E%3Ccircle cx='100' cy='100' r='62' fill='none' stroke='%238a5a2b' stroke-width='17'/%3E%3Ccircle cx='100' cy='100' r='62' fill='none' stroke='%23b9834a' stroke-width='5.8' opacity='.55'/%3E%3Ccircle cx='100' cy='100' r='70.5' fill='none' stroke='url(%23b)' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='53.5' fill='none' stroke='url(%23b)' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='71.6' fill='none' stroke='%235a3e16' stroke-width='.6'/%3E%3Ccircle cx='100' cy='100' r='52.4' fill='none' stroke='%235a3e16' stroke-width='.6'/%3E%3Ccircle cx='100' cy='100' r='30' fill='url(%23b)' stroke='%235a3e16' stroke-width='2.5'/%3E%3Ccircle cx='100' cy='100' r='26.8' fill='none' stroke='%235a3e16' stroke-width='.6' opacity='.7'/%3E%3Cpath fill-rule='evenodd' d='M117.78 97.18 L123.90 97.87 L123.90 102.13 L117.78 102.82 L116.80 106.45 L121.77 110.10 L119.64 113.80 L113.99 111.33 L111.33 113.99 L113.80 119.64 L110.10 121.77 L106.45 116.80 L102.82 117.78 L102.13 123.90 L97.87 123.90 L97.18 117.78 L93.55 116.80 L89.90 121.77 L86.20 119.64 L88.67 113.99 L86.01 111.33 L80.36 113.80 L78.23 110.10 L83.20 106.45 L82.22 102.82 L76.10 102.13 L76.10 97.87 L82.22 97.18 L83.20 93.55 L78.23 89.90 L80.36 86.20 L86.01 88.67 L88.67 86.01 L86.20 80.36 L89.90 78.23 L93.55 83.20 L97.18 82.22 L97.87 76.10 L102.13 76.10 L102.82 82.22 L106.45 83.20 L110.10 78.23 L113.80 80.36 L111.33 86.01 L113.99 88.67 L119.64 86.20 L121.77 89.90 L116.80 93.55ZM91.00 100.00a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z' fill='url(%23c)' stroke='%237d3f1f' stroke-width='2'/%3E%3Ccircle cx='100' cy='100' r='8' fill='url(%23g)' stroke='%235a3e16' stroke-width='2'/%3E%3Cellipse cx='97.6' cy='97.2' rx='2.2' ry='1.4' fill='%23fff' opacity='.75'/%3E%3C/svg%3E");
+  --pw-helm-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3Cg id='s'%3E%3Cpath d='M100 95.5 L132 96.6 L132 103.4 L100 104.5Z' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Cpath d='M126 96.2 L150 97 L150 103 L126 103.8Z' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Crect x='161.2' y='95.2' width='3.2' height='9.6' rx='1' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Cpath d='M164.4 97.4 C169 96.4 171 94.6 176 94.6 C182 94.6 184 96.6 187.5 97.6 L187.5 102.4 C184 103.4 182 105.4 176 105.4 C171 105.4 169 103.6 164.4 102.6Z' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Cellipse cx='191.4' cy='100' rx='4.6' ry='4.9' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' transform='rotate(0 100 100)'/%3E%3Cuse href='%23s' transform='rotate(45 100 100)'/%3E%3Cuse href='%23s' transform='rotate(90 100 100)'/%3E%3Cuse href='%23s' transform='rotate(135 100 100)'/%3E%3Cuse href='%23s' transform='rotate(180 100 100)'/%3E%3Cuse href='%23s' transform='rotate(225 100 100)'/%3E%3Cuse href='%23s' transform='rotate(270 100 100)'/%3E%3Cuse href='%23s' transform='rotate(315 100 100)'/%3E%3Ccircle cx='100' cy='100' r='62.5' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='100' cy='100' r='49.5' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='100' cy='100' r='63.6' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='100' cy='100' r='48.4' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='151.74' cy='78.57' r='1.9' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='151.74' cy='121.43' r='1.9' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='121.43' cy='151.74' r='1.9' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='78.57' cy='151.74' r='1.9' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='48.26' cy='121.43' r='1.9' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='48.26' cy='78.57' r='1.9' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='78.57' cy='48.26' r='1.9' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='121.43' cy='48.26' r='1.9' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='100' cy='100' r='27' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='100' cy='100' r='23.8' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Cpath fill-rule='evenodd' d='M116.30 97.42 L120.92 98.13 L120.92 101.87 L116.30 102.58 L115.40 105.91 L119.05 108.84 L117.18 112.08 L112.82 110.38 L110.38 112.82 L112.08 117.18 L108.84 119.05 L105.91 115.40 L102.58 116.30 L101.87 120.92 L98.13 120.92 L97.42 116.30 L94.09 115.40 L91.16 119.05 L87.92 117.18 L89.62 112.82 L87.18 110.38 L82.82 112.08 L80.95 108.84 L84.60 105.91 L83.70 102.58 L79.08 101.87 L79.08 98.13 L83.70 97.42 L84.60 94.09 L80.95 91.16 L82.82 87.92 L87.18 89.62 L89.62 87.18 L87.92 82.82 L91.16 80.95 L94.09 84.60 L97.42 83.70 L98.13 79.08 L101.87 79.08 L102.58 83.70 L105.91 84.60 L108.84 80.95 L112.08 82.82 L110.38 87.18 L112.82 89.62 L117.18 87.92 L119.05 91.16 L115.40 94.09ZM91.80 100.00a8.2 8.2 0 1 0 16.4 0a8.2 8.2 0 1 0 -16.4 0Z' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3Ccircle cx='100' cy='100' r='7.2' fill='none' stroke='%23fff' stroke-width='1.15'/%3E%3C/svg%3E");
+  --pw-gem-o: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7e3a3'/%3E%3Cstop offset='.5' stop-color='%23d8a84e'/%3E%3Cstop offset='1' stop-color='%2385601f'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='.36' cy='.3' r='.85'%3E%3Cstop offset='0' stop-color='%23ffe0bf'/%3E%3Cstop offset='.5' stop-color='%23f26a1b'/%3E%3Cstop offset='1' stop-color='%239a3206'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='10' cy='10' r='9.3' fill='url(%23b)' stroke='%235a3e16' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='6' fill='url(%23g)' stroke='%235a3e16' stroke-width='.8'/%3E%3Cellipse cx='8' cy='7.6' rx='2.1' ry='1.3' fill='%23fff' opacity='.8'/%3E%3C/svg%3E");
+  --pw-gem-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7e3a3'/%3E%3Cstop offset='.5' stop-color='%23d8a84e'/%3E%3Cstop offset='1' stop-color='%2385601f'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='.36' cy='.3' r='.85'%3E%3Cstop offset='0' stop-color='%23c9f5e3'/%3E%3Cstop offset='.5' stop-color='%231e9e79'/%3E%3Cstop offset='1' stop-color='%230b4f3c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='10' cy='10' r='9.3' fill='url(%23b)' stroke='%235a3e16' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='6' fill='url(%23g)' stroke='%235a3e16' stroke-width='.8'/%3E%3Cellipse cx='8' cy='7.6' rx='2.1' ry='1.3' fill='%23fff' opacity='.8'/%3E%3C/svg%3E");
+  --pw-gem-p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7e3a3'/%3E%3Cstop offset='.5' stop-color='%23d8a84e'/%3E%3Cstop offset='1' stop-color='%2385601f'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='.36' cy='.3' r='.85'%3E%3Cstop offset='0' stop-color='%23ffd3e4'/%3E%3Cstop offset='.5' stop-color='%23f0508f'/%3E%3Cstop offset='1' stop-color='%238e1247'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='10' cy='10' r='9.3' fill='url(%23b)' stroke='%235a3e16' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='6' fill='url(%23g)' stroke='%235a3e16' stroke-width='.8'/%3E%3Cellipse cx='8' cy='7.6' rx='2.1' ry='1.3' fill='%23fff' opacity='.8'/%3E%3C/svg%3E");
+  --pw-chain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Crect x='1' y='1.6' width='13' height='4.8' rx='2.4' fill='none' stroke='%235a3e16' stroke-width='2.6'/%3E%3Crect x='1' y='1.6' width='13' height='4.8' rx='2.4' fill='none' stroke='%23e3b862' stroke-width='1.4'/%3E%3Crect x='12' y='3' width='11' height='2' rx='1' fill='%23c79a45' stroke='%235a3e16' stroke-width='.7'/%3E%3Crect x='12.6' y='3.3' width='9.8' height='.6' rx='.3' fill='%23f7e3a3' opacity='.8'/%3E%3C/svg%3E");
+  --pw-gauge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7e3a3'/%3E%3Cstop offset='.45' stop-color='%23d8a84e'/%3E%3Cstop offset='1' stop-color='%2376531a'/%3E%3C/linearGradient%3E%3CradialGradient id='f' cx='.4' cy='.35' r='.8'%3E%3Cstop offset='0' stop-color='%23fffdf4'/%3E%3Cstop offset='1' stop-color='%23eadfc3'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='44' y='0' width='12' height='9' rx='2' fill='url(%23b)' stroke='%235a3e16' stroke-width='1'/%3E%3Ccircle cx='50' cy='54' r='44' fill='url(%23b)' stroke='%235a3e16' stroke-width='1.4'/%3E%3Ccircle cx='50' cy='54' r='38.5' fill='none' stroke='%235a3e16' stroke-width='.8' opacity='.7'/%3E%3Cg transform='translate(0 4)'%3E%3Ccircle cx='50' cy='50' r='34' fill='url(%23f)' stroke='%235a3e16' stroke-width='1.2'/%3E%3Cpath d='M26.62 63.50 A27 27 0 0 1 36.50 26.62' fill='none' stroke='%231e9e79' stroke-width='5' /%3E%3Cpath d='M36.50 26.62 A27 27 0 0 1 73.38 36.50' fill='none' stroke='%23f26a1b' stroke-width='5' /%3E%3Cpath d='M73.38 36.50 A27 27 0 0 1 73.38 63.50' fill='none' stroke='%23f0508f' stroke-width='5' /%3E%3Cpath d='M22.72 65.75 L30.08 61.50' stroke='%2313294b' stroke-width='1.6'/%3E%3Cpath d='M18.50 50.00 L27.00 50.00' stroke='%2313294b' stroke-width='1.6'/%3E%3Cpath d='M22.72 34.25 L30.08 38.50' stroke='%2313294b' stroke-width='1.6'/%3E%3Cpath d='M34.25 22.72 L38.50 30.08' stroke='%2313294b' stroke-width='1.6'/%3E%3Cpath d='M50.00 18.50 L50.00 27.00' stroke='%2313294b' stroke-width='1.6'/%3E%3Cpath d='M65.75 22.72 L61.50 30.08' stroke='%2313294b' stroke-width='1.6'/%3E%3Cpath d='M77.28 34.25 L69.92 38.50' stroke='%2313294b' stroke-width='1.6'/%3E%3Cpath d='M81.50 50.00 L73.00 50.00' stroke='%2313294b' stroke-width='1.6'/%3E%3Cpath d='M77.28 65.75 L69.92 61.50' stroke='%2313294b' stroke-width='1.6'/%3E%3Cpath d='M43.70 54.93 L69.70 34.61' stroke='%2313294b' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='5.2' fill='url(%23b)' stroke='%235a3e16' stroke-width='1'/%3E%3Ccircle cx='48.6' cy='48.6' r='1.3' fill='%23fff' opacity='.8'/%3E%3C/g%3E%3Ccircle cx='79.20' cy='83.20' r='1.7' fill='%235a3e16'/%3E%3Ccircle cx='20.80' cy='83.20' r='1.7' fill='%235a3e16'/%3E%3Ccircle cx='20.80' cy='24.80' r='1.7' fill='%235a3e16'/%3E%3Ccircle cx='79.20' cy='24.80' r='1.7' fill='%235a3e16'/%3E%3C/svg%3E");
+  --pw-starfish: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='o' cx='.5' cy='.5' r='.55'%3E%3Cstop offset='0' stop-color='%23ff7fae'/%3E%3Cstop offset='.28' stop-color='%23ff9a4d'/%3E%3Cstop offset='.75' stop-color='%23f26a1b'/%3E%3Cstop offset='1' stop-color='%23c24a0a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M50.00 6.00 L59.99 38.25 L93.75 37.79 L66.17 57.25 L77.04 89.21 L50.00 69.00 L22.96 89.21 L33.83 57.25 L6.25 37.79 L40.01 38.25Z' fill='%239a3206' stroke='%239a3206' stroke-width='11' stroke-linejoin='round'/%3E%3Cpath d='M50.00 6.00 L59.99 38.25 L93.75 37.79 L66.17 57.25 L77.04 89.21 L50.00 69.00 L22.96 89.21 L33.83 57.25 L6.25 37.79 L40.01 38.25Z' fill='url(%23o)' stroke='url(%23o)' stroke-width='8' stroke-linejoin='round'/%3E%3Ccircle cx='50.00' cy='41.00' r='2.30' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='50.00' cy='32.00' r='1.95' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='50.00' cy='23.00' r='1.60' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='50.00' cy='14.00' r='1.25' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='60.46' cy='48.60' r='2.30' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='69.02' cy='45.82' r='1.95' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='77.58' cy='43.04' r='1.60' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='86.14' cy='40.26' r='1.25' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='56.47' cy='60.90' r='2.30' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='61.76' cy='68.18' r='1.95' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='67.05' cy='75.46' r='1.60' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='72.34' cy='82.74' r='1.25' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='43.53' cy='60.90' r='2.30' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='38.24' cy='68.18' r='1.95' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='32.95' cy='75.46' r='1.60' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='27.66' cy='82.74' r='1.25' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='39.54' cy='48.60' r='2.30' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='30.98' cy='45.82' r='1.95' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='22.42' cy='43.04' r='1.60' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='13.86' cy='40.26' r='1.25' fill='%23ffe3cf' opacity='.92'/%3E%3Ccircle cx='50' cy='52' r='3.4' fill='%23f0508f' stroke='%23fff0f6' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* Night set: the navy rails (header, footer) and the terminal panels. */
+header.sticky,
+footer.border-t,
+pre.yd-term {
+  --color-ink: #13294b;
+  --color-panel: #1b3560;
+  --color-line: #8b6a2b;
+  --color-steel: #b9cbe0;
+  --color-paper: #f6eedc;
+  --color-amber: #ff8f45;
+  --color-amber-ink: #10233f;
+  --pw-eyebrow: #ff8f45;
+  --pw-numeral: #ff8f45;
+  color: var(--color-paper);
+}
+
+html {
+  background: var(--pw-blue-lo);
+}
+
+/* ---------- 2. Ground ---------- */
+.min-h-screen.bg-ink {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(62rem 36rem at 80% -8rem, rgba(255, 255, 255, 0.42), transparent 62%),
+    radial-gradient(46rem 30rem at -8% 40rem, rgba(30, 158, 121, 0.16), transparent 60%),
+    radial-gradient(40rem 28rem at 108% 78rem, rgba(240, 80, 143, 0.12), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 28px),
+    var(--color-ink);
+}
+
+/* Ship's wheels, each with a gear and a jewel at the hub, turning slowly.
+   The first is in full colour where there is room beside the content, and
+   white line work where there is not. The second is always line work.
+   Decoration only. */
+.min-h-screen.bg-ink {
+  overflow: clip;
+}
+.min-h-screen.bg-ink::before,
+.min-h-screen.bg-ink::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--pw-helm-line) center / contain no-repeat;
+}
+.min-h-screen.bg-ink::before {
+  width: 22rem;
+  height: 22rem;
+  top: -3rem;
+  right: -9.5rem;
+  opacity: 0.42;
+  animation: pw-turn 220s linear infinite;
+}
+.min-h-screen.bg-ink::after {
+  display: none;
+  width: 21rem;
+  height: 21rem;
+  top: 31rem;
+  left: -10.5rem;
+  opacity: 0.5;
+  animation: pw-turn 160s linear infinite reverse;
+}
+@media (width >= 64rem) {
+  .min-h-screen.bg-ink::before {
+    width: 15rem;
+    height: 15rem;
+    top: calc(138px - 7.5rem);
+    right: calc(10px - 7.5rem);
+    opacity: 1;
+    background-image: var(--pw-helm);
+    filter: drop-shadow(0 10px 12px rgba(13, 29, 54, 0.35));
+  }
+  .min-h-screen.bg-ink::after {
+    display: block;
+  }
+}
+@media (width >= 90rem) {
+  .min-h-screen.bg-ink::before {
+    width: 26rem;
+    height: 26rem;
+    top: calc(140px - 13rem);
+    right: calc(55px - 13rem);
+  }
+}
+@keyframes pw-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .min-h-screen.bg-ink::before,
+  .min-h-screen.bg-ink::after,
+  section.bg-panel::after {
+    animation: none;
+  }
+}
+
+/* Header: a navy rail with a brass chain slung under it. */
+header.sticky {
+  background: linear-gradient(180deg, rgba(22, 45, 82, 0.97), rgba(15, 33, 62, 0.97));
+  border-bottom-color: var(--pw-brass-lo);
+  box-shadow: 0 14px 26px -16px rgba(13, 29, 54, 0.65);
+}
+header.sticky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 10px;
+  pointer-events: none;
+  background: var(--pw-chain) 0 0 / 30px 10px repeat-x;
+  filter: drop-shadow(0 2px 1px rgba(13, 29, 54, 0.45));
+}
+header.sticky nav a:not(.bg-amber) {
+  letter-spacing: 0.02em;
+}
+header.sticky nav a:not(.bg-amber):hover {
+  color: var(--pw-pink-hi);
+}
+
+/* Wordmark: a small helm ahead of the nameplate. It turns a notch on hover. */
+a[aria-label="Portwright, home"]::before {
+  content: "";
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin-right: 0.38em;
+  vertical-align: -0.3em;
+  background: var(--pw-helm-sm) center / contain no-repeat;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a[aria-label="Portwright, home"]:hover::before {
+  transform: rotate(135deg);
+}
+
+/* Footer: the other navy rail, with a gauge and a starfish on its top edge. */
+footer.border-t {
+  position: relative;
+  background: linear-gradient(180deg, #15305a, var(--pw-navy-deep));
+  border-top-color: var(--pw-brass-lo);
+  box-shadow:
+    inset 0 2px 0 var(--pw-navy-deep),
+    inset 0 3px 0 rgba(216, 168, 78, 0.5);
+}
+footer.border-t::before,
+footer.border-t::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 5px rgba(13, 29, 54, 0.45));
+}
+footer.border-t::before {
+  top: -2.6rem;
+  right: max(1rem, calc(50% - 35rem));
+  width: 4.4rem;
+  height: 4.4rem;
+  background: var(--pw-gauge) center / contain no-repeat;
+}
+footer.border-t::after {
+  top: -1.9rem;
+  right: max(6.2rem, calc(50% - 29.8rem));
+  width: 3.2rem;
+  height: 3.2rem;
+  background: var(--pw-starfish) center / contain no-repeat;
+  transform: rotate(-16deg);
+}
+
+/* Sand bands, with a copper pipe run along the top edge. */
+section.bg-panel {
+  --pw-numeral: #b8430a;
+  position: relative;
+  box-shadow: inset 0 -1px 0 rgba(139, 106, 43, 0.35);
+}
+section.bg-panel::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 11px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 168px, var(--pw-brass-deep) 168px 169px, var(--pw-brass-hi) 169px 172px, var(--pw-brass-mid) 172px 181px, var(--pw-brass-deep) 181px 182px) left top / 100% 11px no-repeat,
+    linear-gradient(180deg, #7d3f1f 0, #f0b08a 22%, var(--pw-copper) 48%, #8a4a26 86%, #5c2c12 100%) left 0 top 2px / 100% 7px no-repeat;
+  filter: drop-shadow(0 3px 2px rgba(13, 29, 54, 0.3));
+}
+
+/* A valve wheel on each pipe run: the helm again, small. */
+section.bg-panel::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -2.2rem;
+  right: max(1.25rem, calc(50% - 35rem));
+  width: 4.4rem;
+  height: 4.4rem;
+  pointer-events: none;
+  background: var(--pw-helm-sm) center / contain no-repeat;
+  filter: drop-shadow(0 4px 4px rgba(13, 29, 54, 0.4));
+  animation: pw-turn 90s linear infinite;
+}
+
+/* ---------- 3. Type ---------- */
+/* Zilla Slab sets old-style figures by default; the site is full of measurements. */
+.font-display {
+  font-variant-numeric: lining-nums;
+}
+h1.font-display,
+h2.font-display,
+h3.font-display {
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+h1.font-display {
+  font-weight: 600;
+  line-height: 1.02;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+/* Section headings: a brass rule with a pink stone set in it. */
+h2.font-display.text-4xl::after {
+  content: "";
+  display: block;
+  width: 7.5rem;
+  height: 13px;
+  margin-top: 0.6rem;
+  background:
+    var(--pw-gem-p) left 1.35rem center / 13px 13px no-repeat,
+    linear-gradient(90deg, var(--pw-brass-lo), var(--pw-brass) 55%, transparent) left center / 100% 3px no-repeat;
+}
+
+/* Eyebrows: small engraved labels with a stone in front. */
+p.font-display.tracking-widest.text-amber {
+  color: var(--pw-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+p.font-display.tracking-widest.text-amber::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.55em;
+  vertical-align: -0.16em;
+  background: var(--pw-gem-o) center / contain no-repeat;
+}
+section.bg-panel p.font-display.tracking-widest.text-amber::before {
+  background-image: var(--pw-gem-g);
+}
+footer p.font-display.tracking-widest.text-amber::before {
+  background-image: var(--pw-gem-p);
+}
+
+/* Step and gauge numerals. */
+span.font-display.text-amber,
+p.font-display.text-amber:not(.tracking-widest) {
+  color: var(--pw-numeral);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Text links: navy with an orange rule that turns pink under the pointer. */
+a.text-amber {
+  color: var(--color-paper);
+  text-decoration: underline 2px var(--pw-orange);
+  text-underline-offset: 5px;
+}
+a.text-amber:hover {
+  text-decoration-color: var(--pw-pink);
+}
+header.sticky a.text-amber,
+footer a.text-amber {
+  color: var(--color-amber);
+  text-decoration: none;
+}
+
+/* ---------- 4. Fittings ---------- */
+/* Primary buttons: orange enamel in a brass bezel. */
+a.bg-amber:not(.block),
+button.bg-amber {
+  border: 1px solid var(--pw-brass-deep);
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--pw-orange-hi) 0%, var(--pw-orange) 52%, #dd5a10 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(120, 44, 6, 0.35),
+    0 0 0 2px var(--pw-brass),
+    0 0 0 3px var(--pw-brass-deep),
+    0 9px 16px -7px rgba(13, 29, 54, 0.6);
+  text-shadow: 0 1px 0 rgba(255, 226, 196, 0.5);
+  letter-spacing: 0.02em;
+  transition:
+    filter 0.15s,
+    transform 0.1s;
+}
+a.bg-amber:not(.block):hover,
+button.bg-amber:hover {
+  filter: brightness(1.06) saturate(1.08);
+}
+a.bg-amber:not(.block):active,
+button.bg-amber:active {
+  transform: translateY(1px);
+}
+
+/* The announcement strip: starfish skin, edge to edge. */
+aside[data-site-alert] > a.bg-amber {
+  background:
+    radial-gradient(circle, rgba(255, 236, 214, 0.5) 0 1px, transparent 1.5px) 0 0 / 11px 11px,
+    radial-gradient(circle, rgba(255, 236, 214, 0.35) 0 1px, transparent 1.5px) 5.5px 5.5px / 11px 11px,
+    linear-gradient(90deg, var(--pw-orange) 0%, var(--pw-orange-hi) 50%, var(--pw-orange) 100%);
+  border-bottom: 1px solid var(--pw-orange-lo);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 0 rgba(255, 226, 196, 0.6);
+}
+
+/* Secondary buttons: sea-green wire. */
+a.inline-flex.border.border-line,
+button.border.border-line {
+  border-color: var(--pw-green-lo);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 2px rgba(30, 158, 121, 0.38);
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+a.inline-flex.border.border-line:hover,
+button.border.border-line:hover {
+  background-color: rgba(143, 220, 192, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 2px var(--pw-green);
+}
+header.sticky button.border.border-line {
+  border-color: var(--pw-brass);
+  background-color: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+/* The portrait: a bolted brass frame with a stone at each corner. */
+.dossier {
+  padding: 0.85rem;
+  border: 1px solid var(--pw-brass-deep);
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--pw-brass-hi) 0%, var(--pw-brass-mid) 22%, #e6c26e 47%, var(--pw-brass-lo) 73%, var(--pw-brass) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px rgba(90, 62, 22, 0.35),
+    0 2px 0 var(--pw-brass-deep),
+    0 30px 50px -18px rgba(13, 29, 54, 0.7);
+}
+.dossier img {
+  border: 1px solid #2f200a;
+  border-radius: 2px;
+  outline: 1px solid rgba(255, 244, 205, 0.35);
+}
+.dossier::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  background:
+    var(--pw-gem-o) left 1px top 1px / 12px 12px no-repeat,
+    var(--pw-gem-p) right 1px top 1px / 12px 12px no-repeat,
+    var(--pw-gem-g) left 1px bottom 1px / 12px 12px no-repeat,
+    var(--pw-gem-o) right 1px bottom 1px / 12px 12px no-repeat,
+    radial-gradient(circle, #fff6d6 0 0.8px, var(--pw-brass-deep) 1px 2.4px, transparent 2.8px) center top 3px / 7px 7px no-repeat,
+    radial-gradient(circle, #fff6d6 0 0.8px, var(--pw-brass-deep) 1px 2.4px, transparent 2.8px) center bottom 3px / 7px 7px no-repeat,
+    radial-gradient(circle, #fff6d6 0 0.8px, var(--pw-brass-deep) 1px 2.4px, transparent 2.8px) left 3px center / 7px 7px no-repeat,
+    radial-gradient(circle, #fff6d6 0 0.8px, var(--pw-brass-deep) 1px 2.4px, transparent 2.8px) right 3px center / 7px 7px no-repeat;
+}
+.dossier::after {
+  content: none;
+}
+
+/* ---------- 5. Plates ---------- */
+:is(li, article, div, figure, a.block).border.border-line:not(.text-xs) {
+  position: relative;
+  border-color: var(--pw-brass-lo);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 1px 0 rgba(90, 62, 22, 0.55),
+    0 18px 26px -20px var(--pw-plate-shadow);
+}
+/* A stone at each corner: orange, green, pink, orange. */
+:is(li, article, div, figure, a.block).border.border-line:not(.text-xs)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    var(--pw-gem-o) left 5px top 5px / 10px 10px no-repeat,
+    var(--pw-gem-g) right 5px top 5px / 10px 10px no-repeat,
+    var(--pw-gem-p) left 5px bottom 5px / 10px 10px no-repeat,
+    var(--pw-gem-o) right 5px bottom 5px / 10px 10px no-repeat;
+}
+/* A card that opens with a picture keeps only its bottom pair. */
+:is(li, figure).border.border-line:not(.text-xs):has(> :is(img, video, picture):first-child)::before {
+  background:
+    var(--pw-gem-p) left 5px bottom 5px / 10px 10px no-repeat,
+    var(--pw-gem-g) right 5px bottom 5px / 10px 10px no-repeat;
+}
+/* Blue plates sit a shade lighter than the ground they are bolted to. */
+:is(li, article, div, figure, a.block).border.border-line.bg-ink,
+a.block.border.border-line:not(.bg-panel) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.12));
+}
+/* Sand plates carry an enamel inlay along the top: orange, pink, green. */
+:is(li, article, div).border.border-line.bg-panel {
+  background-image:
+    linear-gradient(90deg, var(--pw-orange) 0%, var(--pw-pink) 50%, var(--pw-green) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  background-size:
+    100% 4px,
+    100% 100%;
+  background-repeat: no-repeat;
+}
+:is(li, article, div).border.border-line.bg-panel p.font-display.tracking-widest.text-amber::before {
+  background-image: var(--pw-gem-g);
+}
+a.block.border.border-line {
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+a.block.border.border-line:hover {
+  border-color: var(--pw-orange-lo);
+  transform: translateY(-1px);
+}
+
+img.border.border-line {
+  border-color: var(--pw-brass-deep);
+  box-shadow:
+    0 0 0 4px var(--pw-brass),
+    0 0 0 5px var(--pw-brass-deep),
+    0 20px 30px -18px rgba(13, 29, 54, 0.6);
+}
+
+/* Stack chips: small sea-green tags. */
+li.border.border-line.text-xs {
+  border-color: rgba(11, 79, 60, 0.55);
+  border-radius: 999px;
+  background: rgba(143, 220, 192, 0.55);
+  color: #0a3a2c;
+}
+
+/* Form fields: pale wells. */
+:is(input, select, textarea).border.border-line {
+  border-color: var(--pw-brass-lo);
+  border-radius: 4px;
+  background-color: #fffdf7;
+  color: var(--color-paper);
+  box-shadow: inset 0 2px 4px rgba(16, 35, 63, 0.18);
+}
+:is(input, select, textarea).border.border-line:focus-visible {
+  border-color: var(--pw-pink);
+  outline: 2px solid var(--pw-pink);
+  outline-offset: 1px;
+}
+
+thead tr,
+tr.text-steel {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+}
+
+/* Terminal panels on the hand-written Yard page stay dark. */
+pre.yd-term {
+  background: #0f2140;
+  border-color: var(--pw-brass-lo);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 0 3px var(--pw-brass),
+    0 0 0 4px var(--pw-brass-deep);
+}
+.yd-table {
+  border-color: var(--pw-brass-lo);
+}
+
+/* The Yard page carries its own small stylesheet; these keep its accents
+   readable on the blue. */
+:root .yd-cmd {
+  color: var(--color-paper);
+}
+:root .yd-cmd::before {
+  color: var(--pw-rust);
+}
+:root .yd-pill.yd-ok {
+  border-color: var(--pw-green-lo);
+  background: rgba(143, 220, 192, 0.55);
+  color: #0a3a2c;
+}
+:root .yd-link {
+  color: var(--color-paper);
+  text-decoration: underline 2px var(--pw-orange);
+  text-underline-offset: 4px;
+}
+:root .yd-link:hover {
+  text-decoration-color: var(--pw-pink);
+}
+
+::selection {
+  background: var(--pw-pink);
+  color: #fff;
+}

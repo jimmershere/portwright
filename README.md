@@ -69,6 +69,85 @@ one-page summary (`proof/load-test-3.pdf`, the soak of 2026-06-30) and from the
 public repository `jimmershere/triage`; the dates and the description of the
 work are Jimmer's. If the numbers on the Proof page change, change them here.
 
+## Helm theme (2026-12-20)
+
+The site's look was reworked without touching its markup. All of it is one
+hand-written stylesheet, `public/assets/portwright-brass-v1.css`, loaded after
+the export's own `styles-*.css`. The export's CSS sits in cascade layers and
+the theme file is unlayered, so the theme wins without `!important`. Its
+header comment lists what each part does. (The file kept its first name; an
+earlier brass-and-navy draft of it was never deployed.)
+
+- **Palette.** Carolina blue ground (`#7bafd4`), navy type, sand bands, with
+  starfish orange, sea green and a little pink as accents, and brass fittings.
+  The header, the footer and the Yard page's terminal panels stay navy.
+- **Tokens.** The theme overrides the export's seven colour tokens
+  (`--color-ink`, `-panel`, `-line`, `-steel`, `-paper`, `-amber`,
+  `-amber-ink`) and `--font-display`. There are two sets: the default (day) on
+  `:root`, and a night set scoped to `header.sticky`, `footer.border-t` and
+  `pre.yd-term`. To shift the palette, change those first.
+- **Text on the blue has to be dark.** Orange, green and pink do not reach
+  readable contrast on Carolina blue, so they are used for buttons, stones,
+  rules and tags, and small text there is navy. Keep it that way.
+- **Drawings.** The ship's wheel with a gear and a jewel at its hub (large in
+  the first screen, small on the wordmark and on each pipe run), the stones at
+  card corners, the chain under the header, the gauge and the starfish on the
+  footer are inline SVG data URIs in the `:root` block. URL-decode one to edit
+  it. The wheels turn slowly and stop for `prefers-reduced-motion`.
+- Three facts live in **both** the prerendered HTML and the main JS chunk and
+  must match, or React logs a hydration error: the theme `<link>` (right after
+  the export stylesheet), the Google Fonts URL (Zilla Slab replaced Barlow
+  Condensed), and the `theme-color` meta (`#7bafd4`). The two hand-written
+  pages (`shiftmule-yard`, the `local81` stub) carry the same link and font
+  URL.
+- Every JS chunk was renamed for the seven-day cache. CSS is cached the same
+  way: once this file has been deployed, any later edit needs a new name
+  (`-v2`) in every reference (each `index.html` and the main chunk, then
+  rename the chunks).
+- To go back to the old look, remove the theme link from the HTML and the main
+  chunk and restore the font URL and `theme-color` (`#0c1218`). Nothing else
+  depends on it.
+- A Grok re-export will not contain any of this: add the link, the font URL
+  and the `theme-color` back after mirroring.
+- `favicon.svg` and the manifest colours were updated to match. `og.jpg` and
+  `__grok/icon-180.png` still show the old palette.
+
+## Madd Hatchery replaces Appearance Unlimited (2026-12-20)
+
+Appearance Unlimited is gone from the site at Jimmer's instruction (the shop's
+site is going offline). `/work` is now the Madd Hatchery customer page, the
+three merch cards on the home page are Madd Hatchery products, and the
+Portrender summary no longer names AU2 as a hand-off. One sentence on
+`/consulting` that described the account as a shop now describes a farm.
+
+- Same method as the other hand edits: the new `/work` content was written
+  twice from one data set, as HTML in `work/index.html` and as `jsx()` calls in
+  the work chunk, then every chunk was renamed for the cache.
+- Media is in `public/mh/` (logo, six merch designs, one reel, two story
+  cards, two banners) and `public/merch/` (the three home cards).
+  `public/au/` and the three old `public/merch/*.png` files are deleted from
+  the repo. **The deploy does not delete files**, so `/au/*` and the old
+  `/merch/*.png` stay reachable on the droplet until removed there by hand.
+- Figures on the page come from the live catalog at
+  `https://maddhatchery.com/api/products` on 2026-12-20: 35 merch products in
+  stock (26 tees, 5 stickers, 3 bottles, 1 mug), tees $24.81. "Ships free in
+  the US" is the live site's own claim. If the catalog changes, change the
+  page.
+- Merch art is the 2026 drop art from the `maddhatch` repo
+  (`public/assets/img/drop-2026/`) set on the site's parchment colour. The
+  reel is ClemTock's `out/ads/maddhatchery-reel.mp4` re-encoded to 720p. The
+  story cards and banners are Portrender renders of 2026-12-13. The page says
+  these were cut for the farm; it does not say where or whether they ran.
+
+## Facebook and Instagram linked (2026-12-20)
+
+Jimmer supplied both addresses. They are in the footer's "Found" list on every
+page (the site-shell chunk and each `index.html`, plus the hand-written Yard
+page), on `/socials` as two cards under "Connected", and in the channels line
+on the home page. The "Not linked" section of `/socials` and the footer line
+saying they were not linked are gone. The two links are written out in the
+chunks, not read from the socials table in the main chunk.
+
 ## Layout
 
 ```

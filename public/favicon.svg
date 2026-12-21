@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Portwright">
-  <rect width="64" height="64" fill="#0c1218"/>
-  <text x="32" y="38" text-anchor="middle" font-family="Arial Narrow, Impact, sans-serif" font-size="26" font-weight="700" letter-spacing="1" fill="#efe8dc">PW</text>
-  <rect x="14" y="46" width="36" height="3" fill="#e4a04a"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7bafd4"/><g stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"><path d="M32 5v54M5 32h54M12.9 12.9l38.2 38.2M51.1 12.9 12.9 51.1"/></g><circle cx="32" cy="32" r="19" fill="#7bafd4" stroke="#d8a84e" stroke-width="5"/><circle cx="32" cy="32" r="21.5" fill="none" stroke="#5a3e16" stroke-width="1"/><circle cx="32" cy="32" r="16.5" fill="none" stroke="#5a3e16" stroke-width="1"/><text x="32" y="38.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#10233f">PW</text><circle cx="32" cy="9" r="2.6" fill="#f0508f" stroke="#5a3e16" stroke-width=".8"/></svg>
