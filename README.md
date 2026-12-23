@@ -27,13 +27,14 @@ purpose, so they need no source project and no change to the JavaScript bundle.
   change the message, edit the same `<aside>` in every `index.html`. To remove
   it, delete it from every `index.html`. A re-export from Grok App Builder will
   not contain it: add it back after mirroring.
-- **`software/shiftmule-yard/`** (ShiftMule Yard, Oracle Linux, the Solaris and
-  AIX plan). A static page that links the site stylesheet and repeats the
+- **`software/shiftmule-yard/`** (ShiftMule Yard, Oracle Linux, limited support
+  for Solaris 11.4 and illumos since 2026-12-23, the AIX plan). A static page that links the site stylesheet and repeats the
   shell's header and footer by hand. It does **not** load the app bundle: the
   router has no such slug and would replace the page with its not-found view.
   Link to it with a plain `<a href>`, never a router link. If the header or
   footer changes in a new build, copy the change into this page. Its terminal
-  panels are real output from the ShiftMule `lab/yard6` run of 2026-12-20.
+  panels are real output from the ShiftMule `lab/yard6` run of 2026-12-20 and,
+  in the Solaris section, the `lab/sunos` run of 2026-12-21.
 
 ## Renamed: Local-81 is ShiftMule (2026-12-20)
 
