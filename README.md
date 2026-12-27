@@ -156,6 +156,34 @@ on the home page. The "Not linked" section of `/socials` and the footer line
 saying they were not linked are gone. The two links are written out in the
 chunks, not read from the socials table in the main chunk.
 
+## The "who we are" reel on the home page (2026-12-27)
+
+The home page has a band directly under the first screen: a heading, two
+sentences, and a 25-second vertical reel that plays when clicked.
+
+- Media is in `public/reel/`: `portwright-who-we-are.mp4` (720x1280, 2.6 MB,
+  a web encode of the 1080x1920 master) and the poster
+  `portwright-who-we-are.jpg` (the frame at 9.3 s). The reel is built on the
+  workstation in `/app/clemtock/reels/portwright-who-we-are` (`bash build.sh`);
+  it is not built here. To replace it, re-encode the master and overwrite both
+  files under the same names, or use new names and change them in both places
+  below.
+- The `<video>` has `preload="none"` and a poster, so a visit downloads the
+  poster only. The film is fetched when someone presses play.
+- Same method as the other hand edits: the band was written twice from one
+  text, as HTML in `index.html` and as `jsx()` calls in the home chunk
+  (`routes-*.js`), then every chunk was renamed for the cache. It uses only
+  classes already in the export stylesheet, and a `<figure>` so the theme's
+  plate and stones apply; no CSS changed.
+- The figures in the text (31 minutes, 34 cents in generation fees, four
+  images, one music cue) are Jimmer's, from the build log of 2026-12-27. The
+  34 cents counts the image renders and the music take that was used; a second
+  take that was not used is outside it.
+- Checked in headless Chromium before the pull request: no console or
+  hydration errors on any route, the band drawn by the script after a
+  client-side navigation is identical to the server HTML, the film is not
+  requested until play, and it plays.
+
 ## Layout
 
 ```
